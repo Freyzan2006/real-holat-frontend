@@ -1,10 +1,7 @@
-// import React from "react";
 import { Input } from "../features/components/ui/input";
 import { Button } from "../features/components/ui/button";
-
 import {
   Card,
-  // CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -12,33 +9,80 @@ import {
   CardTitle,
 } from "../features/components/ui/card";
 import { Label } from "../features/components/ui/label";
-import { Container } from "../features/components/ui/container";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+
+type LoginFormValues = z.infer<typeof loginSchema>;
+
+const loginSchema = z.object({
+  tel: z
+    .string()
+    .min(1, "Введите номер телефона")
+    .regex(/^\d{9}$/, "Введите 9 цифр номера"),
+  password: z
+    .string()
+    .min(1, "Введите пароль")
+    .min(12, "Пароль должен содержать минимум 12 символов")
+    .max(72, "Пароль не должен превышать 72 символа"),
+});
 
 const AuthFormLogin = () => {
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const telValue = watch("tel");
+  const passwordValue = watch("password");
+
+  const onSubmit = async (data: LoginFormValues) => {
+    const fullPhone = "+998" + data.tel; // ← собираем полный номер здесь
+    console.log({ ...data, tel: fullPhone });
+  };
+
   return (
-    <Container>
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>Вход в аккаунт</CardTitle>
           <CardDescription>
-            Введите электронную почту, чтобы войти в свой аккаунт
+            Введите номер телефона, чтобы войти в свой аккаунт
           </CardDescription>
-          {/* <CardAction>
-            <Button variant="link">Зарегестрироваться</Button>
-          </CardAction> */}
         </CardHeader>
+
         <CardContent>
-          <form>
+          <form onSubmit={handleSubmit(onSubmit)}>
             <div className="flex flex-col gap-6">
+              {/* Поле телефона */}
               <div className="grid gap-2">
-                <Label htmlFor="email">Почта</Label>
+                <Label htmlFor="tel">Номер телефона</Label>
                 <Input
-                  id="email"
-                  type="email"
-                  placeholder="email@example.com"
-                  required
+                  id="tel"
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="991234567"
+                  prefix="+998"
+                  {...register("tel")}
+                  value={telValue}
+                  onClear={() => setValue("tel", "")}
+                  onChange={(e) => {
+                    const digits = e.target.value
+                      .replace(/\D/g, "")
+                      .slice(0, 9);
+                    setValue("tel", digits, { shouldValidate: true });
+                  }}
                 />
+                {errors.tel && (
+                  <p className="text-sm text-red-500">{errors.tel.message}</p>
+                )}
               </div>
+
               <div className="grid gap-2">
                 <div className="flex items-center">
                   <Label htmlFor="password">Пароль</Label>
@@ -49,18 +93,31 @@ const AuthFormLogin = () => {
                     Забыл пароль?
                   </a>
                 </div>
-                <Input id="password" type="password" required />
+                <Input
+                  id="password"
+                  variant="password"
+                  maxLength={72}
+                  placeholder="Пароль"
+                  {...register("password")}
+                  value={passwordValue}
+                  onClear={() => setValue("password", "")}
+                />
+                {errors.password && (
+                  <p className="text-sm text-red-500">
+                    {errors.password.message}
+                  </p>
+                )}
               </div>
             </div>
+
+            <CardFooter className="flex-col gap-2 px-0 pt-6">
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? "Вход..." : "Войти"}
+              </Button>
+            </CardFooter>
           </form>
         </CardContent>
-        <CardFooter className="flex-col gap-2">
-          <Button type="submit" className="w-full">
-            Войти
-          </Button>
-        </CardFooter>
       </Card>
-    </Container>
   );
 };
 
