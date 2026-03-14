@@ -1,7 +1,9 @@
+import Auth from "./pages/Auth.jsx";
+
 function App() {
   return (
     <>
-      <div>App page</div>
+      <Auth />
     </>
   );
 }
