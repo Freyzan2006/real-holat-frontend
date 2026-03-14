@@ -1,5 +1,5 @@
-import { Input } from "../features/components/ui/input";
-import { Button } from "../features/components/ui/button";
+import { Input } from "../shared/components/ui/input";
+import { Button } from "../shared/components/ui/button";
 import {
   Card,
   CardContent,
@@ -7,8 +7,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "../features/components/ui/card";
-import { Label } from "../features/components/ui/label";
+} from "../shared/components/ui/card";
+import { Label } from "../shared/components/ui/label";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

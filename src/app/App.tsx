@@ -1,31 +1,21 @@
-import AuthFormLogin from "../pages/AuthFormLogin";
-import AuthFormRegister from "../pages/AuthFormRegister";
-import { Container } from "../features/components/ui/container";
-import {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-} from "../features/components/ui/tabs";
+import { Route, Routes } from "react-router-dom";
+import { HomePage } from "@/pages/homepage/HomePage";
+import { NotFound } from "@/pages/notfound/NotFound";
+import { Suspense } from "react";
+import { Spinner } from "@/shared/components/ui/spinner";
+import { AuthForm } from "@/pages/auth/AuthForm";
 
 function App() {
   return (
-    <Container>
-      <Tabs defaultValue="login">
-        <TabsList>
-          <TabsTrigger value="login">Вход</TabsTrigger>
-          <TabsTrigger value="register">Регистрация</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="login">
-          <AuthFormLogin />
-        </TabsContent>
-
-        <TabsContent value="register">
-          <AuthFormRegister />
-        </TabsContent>
-      </Tabs>
-    </Container>
+    <>
+      <Suspense fallback={<Spinner />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/auth" element={<AuthForm />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </>
   );
 }
 
