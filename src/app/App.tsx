@@ -1,4 +1,4 @@
-import Auth from "./pages/Auth.jsx";
+import Auth from "../pages/AuthFormLogin";
 
 function App() {
   return (

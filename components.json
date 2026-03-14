@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/index.css",
+    "css": "src/app/styles/index.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
@@ -13,10 +13,10 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
+    "components": "@/features/components",
+    "utils": "@/features/utils",
     "ui": "@/components/ui",
-    "lib": "@/lib",
+    "lib": "@/features/lib",
     "hooks": "@/hooks"
   },
   "menuColor": "default",
