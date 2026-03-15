@@ -1,25 +1,50 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useSchools } from "../hooks/useSchools";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+} from "@/shared/components/ui/card";
 import { Badge } from "@/shared/components/ui/badge";
+import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
-import { MapPin, Building2, Hash } from "lucide-react";
+import {
+  MapPin,
+  Building2,
+  Users,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+} from "lucide-react";
 
-// Skeleton-карточка во время загрузки
+const ITEMS_PER_PAGE = 6;
+
 const SchoolCardSkeleton = () => (
-  <Card className="border border-border">
-    <CardHeader className="pb-2">
-      <Skeleton className="h-5 w-3/4" />
-    </CardHeader>
+  <Card size="sm" className="border border-border">
     <CardContent className="space-y-2">
-      <Skeleton className="h-4 w-1/2" />
-      <Skeleton className="h-4 w-2/3" />
-      <Skeleton className="h-5 w-16" />
+      <Skeleton className="h-4 w-3/4" />
+      <Skeleton className="h-3 w-1/2" />
+      <Skeleton className="h-3 w-2/3" />
     </CardContent>
+    <CardFooter>
+      <Skeleton className="h-7 w-full" />
+    </CardFooter>
   </Card>
 );
 
-export const SchoolsList = () => {
-  const { data, isLoading, isError, error } = useSchools();
+export function SchoolsList() {
+  const [page, setPage] = useState(0);
+  const offset = page * ITEMS_PER_PAGE;
+
+  const { data, isLoading, isError, error } = useSchools({
+    limit: ITEMS_PER_PAGE,
+    offset,
+  });
+
+  const schools = data?.data ?? [];
+  const total = data?.meta?.pagination?.total ?? 0;
+  const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   if (isError) {
     return (
@@ -30,49 +55,88 @@ export const SchoolsList = () => {
   }
 
   return (
-    <div className="p-6 space-y-4">
+    <section className="p-6 space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">Школы</h1>
-        {data && <Badge variant="secondary">{data.length} школ</Badge>}
+        <h2 className="text-2xl font-semibold tracking-tight">Школы</h2>
+        {total > 0 && (
+          <Badge variant="secondary">{total} школ</Badge>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {isLoading
-          ? Array.from({ length: 6 }).map((_, i) => (
+          ? Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
               <SchoolCardSkeleton key={i} />
             ))
-          : data?.map((school) => (
+          : schools.map((school) => (
               <Card
                 key={school.id}
-                className="border border-border hover:shadow-md transition-shadow duration-200"
+                size="sm"
+                className="border border-border hover:shadow-md transition-shadow duration-200 flex flex-col"
               >
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-base font-medium leading-snug">
+                <CardContent className="space-y-1.5 text-sm text-muted-foreground flex-1">
+                  <p className="text-sm font-medium text-foreground leading-snug line-clamp-2">
                     {school.name}
-                  </CardTitle>
-                </CardHeader>
-
-                <CardContent className="space-y-2 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 shrink-0" />
-                    <span>{school.region}</span>
+                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <span className="text-xs truncate">{school.region}</span>
                   </div>
-
-                  <div className="flex items-center gap-2">
-                    <Building2 className="w-4 h-4 shrink-0" />
-                    <span>{school.district}</span>
+                  <div className="flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 shrink-0" />
+                    <span className="text-xs truncate">{school.district}</span>
                   </div>
-
-                  <div className="flex items-center gap-2 pt-1">
-                    <Hash className="w-4 h-4 shrink-0" />
-                    <Badge variant="outline" className="text-xs">
-                      ID: {school.id}
-                    </Badge>
+                  <div className="flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5 shrink-0" />
+                    <span className="text-xs">
+                      {school.totalStudents}/{school.capacity}
+                    </span>
                   </div>
                 </CardContent>
+
+                <CardFooter className="pt-0">
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="w-full"
+                    nativeButton={false}
+                    render={<Link to={`/schools/${school.id}`} />}
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    Подробнее
+                  </Button>
+                </CardFooter>
               </Card>
             ))}
       </div>
-    </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2 pt-2">
+          <Button
+            variant="outline"
+            size="xs"
+            disabled={page === 0}
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+          >
+            <ChevronLeft className="w-3.5 h-3.5" />
+            Назад
+          </Button>
+
+          <span className="text-xs text-muted-foreground px-2">
+            {page + 1} / {totalPages}
+          </span>
+
+          <Button
+            variant="outline"
+            size="xs"
+            disabled={page >= totalPages - 1}
+            onClick={() => setPage((p) => p + 1)}
+          >
+            Далее
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Button>
+        </div>
+      )}
+    </section>
   );
-};
+}
