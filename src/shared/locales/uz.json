@@ -56,5 +56,21 @@
   "inspector_rank": "Inspektoringiz reytingi",
   "schools_checked": "Tekshirilgan maktablar",
   "top_inspector": "Eng yaxshi inspektor",
-  "next_inspector": "Keyingi inspektor"
+  "next_inspector": "Keyingi inspektor",
+  "hero": {
+    "title": "Davlatga haqiqatni bilishga yordam bering",
+    "subtitle": "Shikoyat qoldiring, rasm biriktiring va muammoni hal qilishga yordam beramiz",
+    "primary_cta": "Shikoyat qoldirish",
+    "secondary_cta": "Hisobotlarni ko'rish"
+  },
+  "nav": {
+    "auth": "Kirish/Ro'yxatdan o'tish",
+    "faq": "Ko'p so'raladigan savollar",
+    "link3": "Havola 3"
+  },
+  "map": {
+    "title": "O'zbekiston xaritasi",
+    "all_cities": "Barcha shaharlar",
+    "tashkent": "Toshkent"
+  }
 }

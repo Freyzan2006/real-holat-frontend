@@ -1,5 +1,5 @@
 // src/components/UzbekistanMap.tsx
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -18,11 +18,7 @@ L.Icon.Default.mergeOptions({
 
 // Координаты основных городов Узбекистана
 const CITIES = [
-  {
-    name: "Ташкент",
-    coords: [41.2995, 69.2401] as [number, number],
-    isCapital: true,
-  },
+  { name: "Ташкент", coords: [41.2995, 69.2401] as [number, number], isCapital: true },
   { name: "Самарканд", coords: [39.6542, 66.9597] as [number, number] },
   { name: "Бухара", coords: [39.7747, 64.4286] as [number, number] },
   { name: "Наманган", coords: [41.0011, 71.6728] as [number, number] },
@@ -70,14 +66,13 @@ export default function Map({
   flyToCapital = false,
 }: UzbekistanMapProps) {
   return (
-    <div className="map-mobile">
+    <div style={{ height, width: "100%", borderRadius: "12px", overflow: "hidden" }}>
       <MapContainer
         // По умолчанию — вид на весь Узбекистан
         bounds={UZBEKISTAN_BOUNDS}
         boundsOptions={{ padding: [20, 20] }}
         style={{ height: "100%", width: "100%" }}
         scrollWheelZoom={true}
-        zoomControl={true}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -95,10 +90,10 @@ export default function Map({
             icon={city.isCapital ? capitalIcon : new L.Icon.Default()}
           >
             <Popup>
-              <div className="text-mobile-sm">
+              <div className="text-sm">
                 <strong>{city.name}</strong>
                 {city.isCapital && (
-                  <span className="ml-1 text-xs text-blue-600">🏛 Столица</span>
+                  <span className="ml-1 text-xs text-blue-600">Столица</span>
                 )}
                 <br />
                 <span className="text-gray-500 text-xs">
