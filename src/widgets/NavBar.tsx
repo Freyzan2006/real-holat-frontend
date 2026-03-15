@@ -1,0 +1,91 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { LanguageSwitcher } from "@/shared/language-switcher/LanguageSwitcher";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/shared/components/ui/sheet";
+import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
+import { UserInfo } from "./UserInfo";
+
+const NAV_LINKS = [
+  {
+    path: "/auth",
+    label: "Вход/регистрация",
+    icon: CircleUserRound,
+  },
+  {
+    path: "/faq",
+    label: "Часто задаваемые вопросы",
+    icon: CircleHelp,
+  },
+  {
+    path: "/link-3",
+    label: "Ссылка 3",
+    icon: Bookmark, // замените на нужную иконку
+  },
+];
+
+const NavBar = () => {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const handleNavigate = (path: string) => {
+    setOpen(false);
+    navigate(path);
+  };
+
+  return (
+    <nav className="flex h-12 sm:h-14 items-center justify-between">
+      {/* <Link to="/" aria-label="На главную">
+        <Logo />
+      </Link> */}
+      <UserInfo />
+
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger
+          aria-label="Открыть меню"
+          className="inline-flex items-center justify-center rounded-md w-8 h-8 sm:w-9 sm:h-9 hover:bg-accent transition-colors"
+        >
+          <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
+        </SheetTrigger>
+
+        <SheetContent
+          side="left"
+          className="w-[80vw] max-w-xs flex flex-col px-0 py-0"
+        >
+          {/* Шапка drawer */}
+          {/* <div className="flex items-center h-12 sm:h-14 px-4 border-b border-border/50">
+            <Link to="/" onClick={() => setOpen(false)} aria-label="На главную">
+              <Logo />
+            </Link>
+          </div> */}
+
+          
+
+          {/* Ссылки */}
+          <nav className="flex flex-col gap-1 p-3 flex-1">
+            {NAV_LINKS.map(({ path, label, icon: Icon }) => (
+              <button
+                key={path}
+                onClick={() => handleNavigate(path)}
+                className="flex items-center gap-3 w-full px-3 py-3 sm:py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors text-left"
+              >
+                <Icon className="h-5 w-5 shrink-0" />
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Футер drawer */}
+          <div className="p-4 border-t border-border/50">
+            <LanguageSwitcher />
+          </div>
+        </SheetContent>
+      </Sheet>
+    </nav>
+  );
+};
+
+export { NavBar };
