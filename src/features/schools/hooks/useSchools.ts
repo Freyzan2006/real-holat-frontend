@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchSchools } from "../api/schools";
+import type { SchoolsQueryParams } from "../model/types";
 
-export const useSchools = () => {
+export function useSchools(params: SchoolsQueryParams = {}) {
   return useQuery({
-    queryKey: ["schools"],
-    queryFn: fetchSchools,
-    staleTime: 1000 * 60 * 5, // кэш 5 минут
+    queryKey: ["schools", params],
+    queryFn: () => fetchSchools(params),
+    staleTime: 1000 * 60 * 5,
   });
-};
+}
