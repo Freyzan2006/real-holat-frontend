@@ -67,6 +67,11 @@ export interface SchoolsQueryParams {
   inn?: string;
 }
 
+export interface SchoolsFilterValues {
+  region: string;
+  inn: string;
+}
+
 export interface ReviewsQueryParams {
   limit?: number;
   offset?: number;
