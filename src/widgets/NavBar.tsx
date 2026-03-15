@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/shared/language-switcher/LanguageSwitcher";
 import {
   Sheet,
@@ -7,6 +7,7 @@ import {
   SheetTrigger,
 } from "@/shared/components/ui/sheet";
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
+import { UserInfo } from "./UserInfo";
 
 const NAV_LINKS = [
   {
@@ -40,6 +41,7 @@ const NavBar = () => {
       {/* <Link to="/" aria-label="На главную">
         <Logo />
       </Link> */}
+      <UserInfo />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
@@ -59,6 +61,8 @@ const NavBar = () => {
               <Logo />
             </Link>
           </div> */}
+
+          
 
           {/* Ссылки */}
           <nav className="flex flex-col gap-1 p-3 flex-1">

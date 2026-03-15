@@ -1,5 +1,5 @@
-import { Input } from "../shared/components/ui/input";
-import { Button } from "../shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
+import { Button } from "@/shared/components/ui/button";
 import {
   Card,
   CardContent,
@@ -7,14 +7,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "../shared/components/ui/card";
-import { Label } from "../shared/components/ui/label";
+} from "@/shared/components/ui/card";
+import { Label } from "@/shared/components/ui/label";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useAuth } from "@/app/providers/AuthProvider";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { AxiosError } from "axios";
+import type { ApiResponse } from "@/shared/types/api";
 
-const loginSchema = z
+const registerSchema = z
   .object({
     tel: z
       .string()
@@ -29,29 +34,46 @@ const loginSchema = z
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Пароли не совпадают",
-    path: ["confirmPassword"], // ошибка будет привязана к полю confirmPassword
+    path: ["confirmPassword"],
   });
 
-type LoginFormValues = z.infer<typeof loginSchema>;
+type RegisterFormValues = z.infer<typeof registerSchema>;
 
 const AuthFormRegister = () => {
+  const { register: registerUser } = useAuth();
+  const navigate = useNavigate();
+  const [serverError, setServerError] = useState<string | null>(null);
+
   const {
     register,
     handleSubmit,
     setValue,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+  } = useForm<RegisterFormValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { tel: "", password: "", confirmPassword: "" },
   });
 
   const telValue = watch("tel");
   const passwordValue = watch("password");
   const confirmPasswordValue = watch("confirmPassword");
 
-  const onSubmit = async (data: LoginFormValues) => {
-    const fullPhone = "+998" + data.tel;
-    console.log({ ...data, tel: fullPhone });
+  const onSubmit = async (data: RegisterFormValues) => {
+    setServerError(null);
+    try {
+      await registerUser({ phone: "+998" + data.tel, password: data.password });
+      navigate("/");
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        const msg =
+          (err.response?.data as ApiResponse<unknown>)?.errors?.message ??
+          "Ошибка регистрации";
+        setServerError(msg);
+      } else {
+        setServerError("Произошла неизвестная ошибка");
+      }
+    }
   };
 
   return (
@@ -66,11 +88,14 @@ const AuthFormRegister = () => {
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="flex flex-col gap-6">
-            {/* Поле телефона */}
+            {serverError && (
+              <p className="text-sm text-red-500 text-center">{serverError}</p>
+            )}
+
             <div className="grid gap-2">
-              <Label htmlFor="tel">Номер телефона</Label>
+              <Label htmlFor="reg-tel">Номер телефона</Label>
               <Input
-                id="tel"
+                id="reg-tel"
                 type="tel"
                 inputMode="numeric"
                 placeholder="991234567"
@@ -79,7 +104,9 @@ const AuthFormRegister = () => {
                 value={telValue}
                 onClear={() => setValue("tel", "")}
                 onChange={(e) => {
-                  const digits = e.target.value.replace(/\D/g, "").slice(0, 9);
+                  const digits = e.target.value
+                    .replace(/\D/g, "")
+                    .slice(0, 9);
                   setValue("tel", digits, { shouldValidate: true });
                 }}
               />
@@ -88,11 +115,10 @@ const AuthFormRegister = () => {
               )}
             </div>
 
-            {/* Поле пароля */}
             <div className="grid gap-2">
-              <Label htmlFor="password">Пароль</Label>
+              <Label htmlFor="reg-password">Пароль</Label>
               <Input
-                id="password"
+                id="reg-password"
                 variant="password"
                 maxLength={72}
                 placeholder="Пароль"
@@ -101,15 +127,16 @@ const AuthFormRegister = () => {
                 onClear={() => setValue("password", "")}
               />
               {errors.password && (
-                <p className="text-sm text-red-500">{errors.password.message}</p>
+                <p className="text-sm text-red-500">
+                  {errors.password.message}
+                </p>
               )}
             </div>
 
-            {/* Поле подтверждения пароля */}
             <div className="grid gap-2">
-              <Label htmlFor="confirmPassword">Повторите пароль</Label>
+              <Label htmlFor="reg-confirmPassword">Повторите пароль</Label>
               <Input
-                id="confirmPassword"
+                id="reg-confirmPassword"
                 variant="password"
                 maxLength={72}
                 placeholder="Повторите пароль"
