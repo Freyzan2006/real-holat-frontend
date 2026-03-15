@@ -1,6 +1,7 @@
 // @/features/components/hero-section.tsx
 import { Button } from "@/shared/components/ui/button"
 import { cn } from "@/shared/lib/utils"
+import { useTranslation } from "react-i18next"
 
 interface HeroSectionProps {
   title?: string
@@ -11,12 +12,13 @@ interface HeroSectionProps {
 }
 
 export function HeroPage({
-  title = "Помогите государству узнать правду",
-  subtitle = "Оставтье жалобу, прикрепите фото и мы поможем вам решить проблему в вашей школе, детском саду или поликлинике",
-  primaryCtaText = "Оставить жалобу",
-  secondaryCtaText = "Посмотреть отчёты",
+  title,
+  subtitle,
+  primaryCtaText,
+  secondaryCtaText,
   className,
 }: HeroSectionProps) {
+  const { t } = useTranslation()
   return (
     <section
       className={cn(
@@ -42,7 +44,7 @@ export function HeroPage({
               "bg-linear-to-br from-foreground via-foreground/92 to-foreground/75 bg-clip-text text-transparent"
             )}
           >
-            {title}
+            {title ?? t('hero.title')}
           </h1>
 
           {/* Подзаголовок — короче и легче на мобильных */}
@@ -53,7 +55,7 @@ export function HeroPage({
               "leading-relaxed sm:leading-relaxed font-light"
             )}
           >
-            {subtitle}
+            {subtitle ?? t('hero.subtitle')}
           </p>
 
           {/* Кнопки — stack на мобильных, ряд на десктопе */}
@@ -68,7 +70,7 @@ export function HeroPage({
                 "transition-all hover:shadow active:scale-98"
               )}
             >
-              {primaryCtaText}
+              {primaryCtaText ?? t('hero.primary_cta')}
             </Button>
 
             <Button
@@ -82,7 +84,7 @@ export function HeroPage({
                 "bg-background/50 sm:bg-background/60 backdrop-blur-xs sm:backdrop-blur-sm"
               )}
             >
-              {secondaryCtaText}
+              {secondaryCtaText ?? t('hero.secondary_cta')}  
             </Button>
           </div>
         </div>

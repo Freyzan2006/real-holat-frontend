@@ -13,10 +13,9 @@ function AuthForm() {
     <Container className="min-h-screen flex flex-col items-center justify-center">
       <Tabs defaultValue="login">
         <TabsList>
-          <TabsTrigger value="login">Вход</TabsTrigger>
-          <TabsTrigger value="register">Регистрация</TabsTrigger>
+          <TabsTrigger value="login">(t{"login"})</TabsTrigger>
+          <TabsTrigger value="register">(t{"register"})</TabsTrigger>
         </TabsList>
-
         <TabsContent value="login">
           <AuthFormLogin />
         </TabsContent>

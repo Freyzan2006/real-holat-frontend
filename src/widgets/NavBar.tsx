@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/shared/language-switcher/LanguageSwitcher";
 import {
   Sheet,
@@ -9,33 +9,37 @@ import {
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
 import { UserInfo } from "./UserInfo";
 import ThemeToggle from "./ThemeToggle";
+import { useTranslation } from "react-i18next";
 
-const NAV_LINKS = [
-  {
-    path: "/auth",
-    label: "Вход/регистрация",
-    icon: CircleUserRound,
-  },
-  {
-    path: "/faq",
-    label: "Часто задаваемые вопросы",
-    icon: CircleHelp,
-  },
-  {
-    path: "/link-3",
-    label: "Ссылка 3",
-    icon: Bookmark, // замените на нужную иконку
-  },
-];
+
 
 const NavBar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
 
   const handleNavigate = (path: string) => {
     setOpen(false);
     navigate(path);
   };
+
+  const NAV_LINKS = [
+  {
+    path: "/auth",
+    label: t('nav.auth'),
+    icon: CircleUserRound,
+  },
+  {
+    path: "/faq",
+    label: t('nav.faq'),
+    icon: CircleHelp,
+  },
+  {
+    path: "/link-3",
+    label: t('nav.link3'),
+    icon: Bookmark,
+  },
+];
 
   return (
     <nav className="flex h-12 sm:h-14 items-center justify-between">
