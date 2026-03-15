@@ -93,7 +93,7 @@ export default function Map({
               <div className="text-sm">
                 <strong>{city.name}</strong>
                 {city.isCapital && (
-                  <span className="ml-1 text-xs text-blue-600">🏛 Столица</span>
+                  <span className="ml-1 text-xs text-blue-600">Столица</span>
                 )}
                 <br />
                 <span className="text-gray-500 text-xs">

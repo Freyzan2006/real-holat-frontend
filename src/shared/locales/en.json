@@ -56,5 +56,21 @@
   "inspector_rank": "Your Inspector Rank",
   "schools_checked": "Schools Checked",
   "top_inspector": "Top Inspector",
-  "next_inspector": "Next Inspector"
+  "next_inspector": "Next Inspector",
+  "hero": {
+    "title": "Help the government learn the truth",
+    "subtitle": "Submit a complaint, attach a photo and we will help you solve the problem",
+    "primary_cta": "Submit a complaint",
+    "secondary_cta": "View reports"
+  },
+  "nav": {
+    "auth": "Login/Register",
+    "faq": "Frequently asked questions",
+    "link3": "Link 3"
+  },
+  "map": {
+    "title": "Map of Uzbekistan",
+    "all_cities": "All cities",
+    "tashkent": "Tashkent"
+  }
 }

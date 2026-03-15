@@ -8,33 +8,38 @@ import {
 } from "@/shared/components/ui/sheet";
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
 import { UserInfo } from "./UserInfo";
+import ThemeToggle from "./ThemeToggle";
+import { useTranslation } from "react-i18next";
 
-const NAV_LINKS = [
-  {
-    path: "/auth",
-    label: "Вход/регистрация",
-    icon: CircleUserRound,
-  },
-  {
-    path: "/faq",
-    label: "Часто задаваемые вопросы",
-    icon: CircleHelp,
-  },
-  {
-    path: "/link-3",
-    label: "Ссылка 3",
-    icon: Bookmark, // замените на нужную иконку
-  },
-];
+
 
 const NavBar = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation();
 
   const handleNavigate = (path: string) => {
     setOpen(false);
     navigate(path);
   };
+
+  const NAV_LINKS = [
+  {
+    path: "/auth",
+    label: t('nav.auth'),
+    icon: CircleUserRound,
+  },
+  {
+    path: "/faq",
+    label: t('nav.faq'),
+    icon: CircleHelp,
+  },
+  {
+    path: "/link-3",
+    label: t('nav.link3'),
+    icon: Bookmark,
+  },
+];
 
   return (
     <nav className="flex h-12 sm:h-14 items-center justify-between">
@@ -62,10 +67,8 @@ const NavBar = () => {
             </Link>
           </div> */}
 
-          
-
           {/* Ссылки */}
-          <nav className="flex flex-col gap-1 p-3 flex-1">
+          <nav className="flex flex-col gap-1 p-3 flex-1 justify-center">
             {NAV_LINKS.map(({ path, label, icon: Icon }) => (
               <button
                 key={path}
@@ -76,12 +79,11 @@ const NavBar = () => {
                 {label}
               </button>
             ))}
+            <div className="flex flex-col items-center gap-5 p-4 border-t border-border/50">
+              <ThemeToggle />
+              <LanguageSwitcher />
+            </div>
           </nav>
-
-          {/* Футер drawer */}
-          <div className="p-4 border-t border-border/50">
-            <LanguageSwitcher />
-          </div>
         </SheetContent>
       </Sheet>
     </nav>
