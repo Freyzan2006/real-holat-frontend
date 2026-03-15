@@ -16,7 +16,7 @@ export default function MapPage() {
         <CardHeader>
           <CardTitle>🗺 Карта Узбекистана</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-4 -z-0">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <Switch

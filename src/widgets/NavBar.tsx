@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LanguageSwitcher } from "@/shared/language-switcher/LanguageSwitcher";
 import {
   Sheet,
@@ -7,6 +7,8 @@ import {
   SheetTrigger,
 } from "@/shared/components/ui/sheet";
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
+import { UserInfo } from "./UserInfo";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   {
@@ -40,6 +42,7 @@ const NavBar = () => {
       {/* <Link to="/" aria-label="На главную">
         <Logo />
       </Link> */}
+      <UserInfo />
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
@@ -61,7 +64,7 @@ const NavBar = () => {
           </div> */}
 
           {/* Ссылки */}
-          <nav className="flex flex-col gap-1 p-3 flex-1">
+          <nav className="flex flex-col gap-1 p-3 flex-1 justify-center">
             {NAV_LINKS.map(({ path, label, icon: Icon }) => (
               <button
                 key={path}
@@ -72,12 +75,11 @@ const NavBar = () => {
                 {label}
               </button>
             ))}
+            <div className="flex flex-col items-center gap-5 p-4 border-t border-border/50">
+              <ThemeToggle />
+              <LanguageSwitcher />
+            </div>
           </nav>
-
-          {/* Футер drawer */}
-          <div className="p-4 border-t border-border/50">
-            <LanguageSwitcher />
-          </div>
         </SheetContent>
       </Sheet>
     </nav>
