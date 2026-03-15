@@ -15,7 +15,7 @@ export const LanguageSwitcher = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="border rounded-md px-4 py-2 text-sm flex items-center gap-2 cursor-pointer">
+      <DropdownMenuTrigger className="border rounded-md px-2 py-2 text-sm flex items-center gap-2 cursor-pointer">
         {current?.flag} {current?.label}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

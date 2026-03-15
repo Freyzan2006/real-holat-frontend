@@ -1,42 +1,12 @@
-import { useNavigate } from "react-router-dom";
-import { Button } from "@/shared/components/ui/button";
-
-import { TextareaButton } from "./TextareaButton";
-import { LanguageSwitcher } from "@/shared/language-switcher/LanguageSwitcher";
-import { useTranslation } from "react-i18next";
+import { Container } from "@/shared/components/ui/container";
+import { NavBar } from "@/widgets/NavBar";
 
 export function Header() {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
   return (
-    <header className="w-full p-4 bg-background border-b">
-      <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-        <LanguageSwitcher />
-        {/* button ui */}
-        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-2 w-full sm:w-auto">
-          <Button
-            variant="outline"
-            onClick={() => navigate("/auth")}
-            className="w-full sm:w-auto"
-          >
-            {t("login")}
-          </Button>
-          <Button variant="outline" className="w-full sm:w-auto">
-            {t("register")}
-          </Button>
-          <Button variant="outline" className="w-full sm:w-auto">
-            {t("complaint")}
-          </Button>
-          <Button variant="outline" className="w-full sm:w-auto">
-            {t("comment")}
-          </Button>
-        </div>
-      </div>
-
-      <div className="mt-4 container mx-auto">
-        {/* comment */}
-        <TextareaButton />
-      </div>
+    <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-7xl transition-all duration-300 scale-100 opacity-100 rounded-2xl border border-white/15 bg-white/35 dark:bg-black/35 backdrop-blur-2xl backdrop-saturate-180 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_40px_-8px_rgba(0,0,0,0.6)]">
+      <Container>
+        <NavBar />
+      </Container>
     </header>
   );
 }
