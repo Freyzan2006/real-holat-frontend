@@ -9,14 +9,17 @@ import { AuthProvider } from "@/app/providers/AuthProvider";
 import { Toaster } from "sonner";
 
 import "@/shared/config/i18n";
+import { ThemeProvider } from "@/features/theme/ThemeProvider";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Router>
       <QueryClientProvider client={queryClient}>
-        <AuthProvider>            
-          <App />
-          <Toaster position="top-right" richColors closeButton />
+        <AuthProvider>
+          <ThemeProvider>
+            <App />
+            <Toaster position="top-right" richColors closeButton />
+          </ThemeProvider>
         </AuthProvider>
       </QueryClientProvider>
     </Router>
