@@ -97,14 +97,12 @@ const AuthFormLogin = () => {
                 value={telValue}
                 onClear={() => setValue("tel", "")}
                 onChange={(e) => {
-                  const digits = e.target.value
-                    .replace(/\D/g, "")
-                    .slice(0, 9);
+                  const digits = e.target.value.replace(/\D/g, "").slice(0, 9);
                   setValue("tel", digits, { shouldValidate: true });
                 }}
               />
               {errors.tel && (
-                <p className="text-sm text-red-500">{errors.tel.message}</p>
+                <p className="text-sm text-destructive">{errors.tel.message}</p>
               )}
             </div>
 
@@ -128,7 +126,7 @@ const AuthFormLogin = () => {
                 onClear={() => setValue("password", "")}
               />
               {errors.password && (
-                <p className="text-sm text-red-500">
+                <p className="text-sm text-destructive">
                   {errors.password.message}
                 </p>
               )}
@@ -136,7 +134,7 @@ const AuthFormLogin = () => {
           </div>
 
           <CardFooter className="flex-col gap-2 px-0 pt-6">
-            <Button type="submit" className="w-full" disabled={isSubmitting}>
+            <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90" disabled={isSubmitting}>
               {isSubmitting ? "Вход..." : "Войти"}
             </Button>
           </CardFooter>

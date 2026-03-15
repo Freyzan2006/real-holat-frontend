@@ -9,6 +9,7 @@ import {
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
 import { UserInfo } from "./UserInfo";
 import ThemeToggle from "./ThemeToggle";
+import { cn } from "@/shared/lib/utils";
 
 const NAV_LINKS = [
   {
@@ -47,7 +48,13 @@ const NavBar = () => {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           aria-label="Открыть меню"
-          className="inline-flex items-center justify-center rounded-md w-8 h-8 sm:w-9 sm:h-9 hover:bg-accent transition-colors"
+          className={cn(
+            "inline-flex items-center justify-center rounded-md w-8 h-8 sm:w-9 sm:h-9",
+            "text-muted-foreground",
+            "hover:bg-primary/10 hover:text-primary",
+            "active:bg-primary/20",
+            "transition-colors duration-200",
+          )}
         >
           <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
         </SheetTrigger>
@@ -69,7 +76,18 @@ const NavBar = () => {
               <button
                 key={path}
                 onClick={() => handleNavigate(path)}
-                className="flex items-center gap-3 w-full px-3 py-3 sm:py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-accent transition-colors text-left"
+                className={cn(
+                  "flex items-center gap-3 w-full px-3 py-3 sm:py-2.5 rounded-xl text-sm font-medium",
+                  "text-muted-foreground",
+
+                  // основной hover-эффект — лёгкий зелёный фон + текст primary
+                  "hover:bg-primary/15 hover:text-primary hover:shadow-sm",
+
+                  // усиление при активном/выбранном состоянии (опционально)
+                  "[&.active]:bg-primary/15 [&.active]:text-primary [&.active]:font-semibold",
+
+                  "transition-colors duration-200",
+                )}
               >
                 <Icon className="h-5 w-5 shrink-0" />
                 {label}
