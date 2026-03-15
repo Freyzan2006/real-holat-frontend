@@ -5,17 +5,16 @@ import { Suspense } from "react";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { AuthForm } from "@/pages/auth/AuthForm";
 
-
 function App() {
   return (
     <>
-    <Suspense fallback={<Spinner />}>
+      <Suspense fallback={<Spinner />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/auth" element={<AuthForm />} />
           <Route path="*" element={<NotFound />} />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
     </>
   );
 }
