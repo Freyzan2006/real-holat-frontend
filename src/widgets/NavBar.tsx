@@ -8,6 +8,7 @@ import {
 } from "@/shared/components/ui/sheet";
 import { CircleUserRound, CircleHelp, Bookmark, Menu } from "lucide-react";
 import { UserInfo } from "./UserInfo";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   {
@@ -62,10 +63,8 @@ const NavBar = () => {
             </Link>
           </div> */}
 
-          
-
           {/* Ссылки */}
-          <nav className="flex flex-col gap-1 p-3 flex-1">
+          <nav className="flex flex-col gap-1 p-3 flex-1 justify-center">
             {NAV_LINKS.map(({ path, label, icon: Icon }) => (
               <button
                 key={path}
@@ -76,12 +75,11 @@ const NavBar = () => {
                 {label}
               </button>
             ))}
+            <div className="flex flex-col items-center gap-5 p-4 border-t border-border/50">
+              <ThemeToggle />
+              <LanguageSwitcher />
+            </div>
           </nav>
-
-          {/* Футер drawer */}
-          <div className="p-4 border-t border-border/50">
-            <LanguageSwitcher />
-          </div>
         </SheetContent>
       </Sheet>
     </nav>
